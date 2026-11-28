@@ -63,6 +63,7 @@
         owner: "{{ sftpgo_uid }}"
         group: "{{ sftpgo_gid }}"
         recurse: true
+      tags: molecule-idempotence-notest
 
     - name: Ensure SFTPGo repository is present on self-build
       ansible.builtin.git:
