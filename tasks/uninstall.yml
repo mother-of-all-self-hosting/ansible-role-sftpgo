@@ -73,7 +73,7 @@
           community.docker.docker_network:
             name: "{{ sftpgo_container_network }}"
             state: absent
-          register: sftpgo_network_deletion_result
+          register: sftpgo_network_deletion_result_ansible_module
 
         - name: Ensure SFTPGo container network does not exist via ansible.builtin.command
           when: devture_systemd_docker_base_container_network_creation_method == 'command'
@@ -81,9 +81,9 @@
             cmd: >-
               {{ devture_systemd_docker_base_host_command_docker }} network rm
               {{ sftpgo_container_network }}
-          register: sftpgo_network_deletion_result
-          changed_when: sftpgo_container_network in sftpgo_network_deletion_result.stdout
-          failed_when: sftpgo_network_deletion_result.rc != 0 and 'not found' not in sftpgo_network_deletion_result.stderr
+          register: sftpgo_network_deletion_result_command
+          changed_when: sftpgo_container_network in sftpgo_network_deletion_result_command.stdout
+          failed_when: sftpgo_network_deletion_result_command.rc != 0 and 'not found' not in sftpgo_network_deletion_result_command.stderr
 
 - name: Check existence of SFTPGo local backups path
   ansible.builtin.stat:
