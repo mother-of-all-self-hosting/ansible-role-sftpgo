@@ -201,6 +201,10 @@ ansible-playbook -i inventory/hosts setup.yml --tags=setup-all,start
 
 If you use the MASH playbook, the shortcut commands with the [`just` program](https://github.com/mother-of-all-self-hosting/mash-playbook/blob/main/docs/just.md) are also available: `just install-all` or `just setup-all`
 
+### Upgrading to 2.8.x
+
+It is possible to upgrade to SFTPGo 2.8.x only from 2.7.x. If you are on an older version, make sure to upgrade to 2.7.x first.
+
 ## Usage
 
 After running the command for installation, SFTPGo becomes available at the specified hostname like `https://example.com`. You can connect to the SFTP server with a SFTP client on the port `2022`.
