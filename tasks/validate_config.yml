@@ -42,6 +42,12 @@
     - { "name": "sftpgo_environment_variables_data_provider_driver", "when": true }
     - { "name": "sftpgo_environment_variables_httpd_setup_installation_code", "when": "{{ not sftpgo_environment_variables_data_provider_create_default_admin }}" }
 
+- name: Fail if SFTPGo architecture is not supported
+  ansible.builtin.fail:
+    msg: >-
+      Your configuration specifies a CPU architecture (`{{ sftpgo_architecture }}`) which is not currently supported.
+  when: "sftpgo_architecture not in ['amd64', 'arm32', 'arm64']"
+
 - name: Fail if SFTPGo data provider invalid
   ansible.builtin.fail:
     msg: >-
